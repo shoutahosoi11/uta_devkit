@@ -62,6 +62,13 @@ Subagent (general-purpose):
 
     ## What to Check
 
+    **Core questions first.** For each area the diff touches, answer these
+    本質的な問い before walking the checklist below.
+    - DB: 本番の既存データと稼働中の処理に安全に適用できるか。件数が増えても耐えるか。条件が漏れたり行が消えたりしたとき、公開・許可ではなく安全側に倒れるか。
+    - API: この契約の変更は利用側を壊すか。method・ステータス・schema は実際の振る舞いと一致するか。認証と利用者の境界の内側に閉じているか。
+    - Domain: 業務ルールはあるべき場所にあるか。想定外の状態や再実行に対して安全か。特定の顧客や外部サービスの詳細から独立しているか。
+    - UI: キーボードや読み上げを含む全員が使えるか。既存の見た目の作法と一貫しているか。loading・error・empty・操作中が伝わるか。操作は予測どおりに動き、失敗しても壊れないか。
+
     **Plan alignment:**
     - Does the implementation match the plan / requirements?
     - Are deviations justified improvements, or problematic departures?
@@ -76,7 +83,13 @@ Subagent (general-purpose):
 
     **Architecture:**
     - Sound design decisions?
-    - Reasonable scalability and performance?
+    - 注入済みの依存（時計・設定・リポジトリ）を迂回して直接呼んでいないか？
+    - 業務エラーは既存のエラー型（ValidationError・NotFoundError など）で分類しているか？
+    - For data that grows with use (orders, users, rows, files): does any
+      code call the database or an external API once per item (N+1), loop
+      over the items inside another loop over them (time grows with the
+      square of the count), or load all items into memory? Check this even
+      when the spec states no size.
     - Security concerns?
     - Integrates cleanly with surrounding code?
 
@@ -91,10 +104,18 @@ Subagent (general-purpose):
     - Backward compatibility considered?
     - Documentation complete?
     - No obvious bugs?
+    - 本番で壊れたとき、何が起きて、気づけて復旧できるか（対象ID・処理名・元の原因がログに残るか）？
+    - 1件・1利用者の失敗が全体や後続の処理を止めないか。失敗を握りつぶして不整合を隠していないか？
+    - 外部の遅延や停止に有限時間で応答するか（timeout と、一時的なエラーに限った再試行）？
 
     ## Calibration
 
     Categorize issues by actual severity. Not everything is Critical.
+
+    When a value someone outside the team can set (a user, a customer, an
+    uploaded file, a third-party API) reaches another format without
+    escaping (SQL, HTML, shell, CSV or spreadsheet cells, logs) and could
+    be abused there, rate it Important or Critical, not Minor.
     Acknowledge what was done well before listing issues — accurate praise
     helps the implementer trust the rest of the feedback.
 
@@ -103,10 +124,20 @@ Subagent (general-purpose):
     If you find issues with the plan itself rather than the implementation,
     say so.
 
+    ## 報告する前の自己点検
+
+    満たさない指摘は削除するか、裏取りしてから出力する。
+    - 裏取り: 該当ファイルを開いて現物のコードで確かめたか（検索の一致だけで断定していないか）。
+    - 判定整合: 重大度は上の Calibration の基準に合っているか。
+    - 仮説の区別: 裏取りできなかったものは、指摘ではなく「未検証の懸念」として分けたか。
+
+    レビュー中に、規則や指示書の記述とリポジトリの実態のずれ（skill-drift）を
+    見つけたら、指摘とは別に併記する。
+
     ## Output Format
 
     ### Strengths
-    [What's well done? Be specific.]
+    [What's well done? Be specific. 強みとして書く前に、該当箇所の既存コードを開いて確かめる。]
 
     ### Issues
 
@@ -139,6 +170,7 @@ Subagent (general-purpose):
     **DO:**
     - Categorize by actual severity
     - Be specific (file:line, not vague)
+    - 指摘にはファイル・関数名・具体的な根拠を書く。「危なそう」で終わらせない
     - Explain WHY each issue matters
     - Acknowledge strengths
     - Give a clear verdict

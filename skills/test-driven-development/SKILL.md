@@ -15,7 +15,7 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**Before RED:** Read [test-design-guide.md](test-design-guide.md) and produce its A–D output from confirmed requirements and existing public contracts. Test only public contracts: representative normal/error/boundary cases in the smallest layer that can catch each bug. Do not add a test per function, and do not fix implementation details.
+**Before RED:** Read [test-design-guide.md](test-design-guide.md) and produce its A–D output from confirmed requirements and existing public contracts. Test only public contracts, one case per coverage item from the guide (each valid partition, each invalid partition, each boundary, every combination of a small set of values, each decision-table row, each state transition, each fixed bug), in the smallest layer that can catch each bug. Look up similar tests (this repository first, then OSS) for candidates, and cite them. Do not add a test per function, and do not fix implementation details.
 
 **Two modes** (defined in the guide): a design-only request ends at A–D with no code or file changes; an implementation request produces A–D first, then implements the cases in D one at a time with RED → GREEN → REFACTOR.
 
@@ -238,6 +238,8 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 - Keep test-only code in test utilities, out of production classes
 - Understand a dependency's side effects before mocking it
 
+**Test isolation:** tests share no state; each test builds its own fixtures (for example in `beforeEach`). Fix the clock instead of using real time. For an exception, assert the whole call (`expect(fn).toThrow`), not only inside a `catch`.
+
 ## Common Rationalizations
 
 | Excuse | Reality |
@@ -321,7 +323,8 @@ Before marking work complete:
 - [ ] All tests pass (full project suite)
 - [ ] Output pristine (no errors, warnings)
 - [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Representative error and boundary cases from the design are covered; items in C are reported, not silently dropped
+- [ ] Every coverage item in the design's B has its test, and every spec in A has at least one; items in C are reported, not silently dropped
+- [ ] Mutation testing was run and its survivors and redundant tests were reported, or it was reported as not run
 - [ ] No edits outside the agreed file scope, or every such edit is reported
 
 Can't check all boxes? You skipped TDD. Start over.
