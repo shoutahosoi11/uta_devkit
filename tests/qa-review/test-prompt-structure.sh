@@ -23,4 +23,17 @@ grep -qF -- '既存の列挙型に値を足すと' "$prompt" || { echo "FAIL: qa
 grep -qF -- 'パラメータ名は既存の命名規則' "$prompt" || { echo "FAIL: qa-review lacks parameter-naming rule" >&2; exit 1; }
 grep -qF -- 'ドレイン待ち' "$prompt" || { echo "FAIL: qa-review lacks backpressure rule" >&2; exit 1; }
 grep -qF -- 'ループ内で毎回同じ値を作っていないか' "$prompt" || { echo "FAIL: qa-review lacks loop-allocation rule" >&2; exit 1; }
+grep -qF -- 'assert で確定する検査か、判断が要る検査か' "$prompt" || { echo "FAIL: missing rule: assert で確定する検査か、判断が要る検査か" >&2; exit 1; }
+grep -qF -- 'フレーキー' "$prompt" || { echo "FAIL: missing rule: フレーキー" >&2; exit 1; }
+grep -qF -- '対処案にコードの変更を挙げない' "$prompt" || { echo "FAIL: missing rule: 対処案にコードの変更を挙げない" >&2; exit 1; }
+grep -qF -- '調べたことと決まらない理由' "$prompt" || { echo "FAIL: missing rule: 調べたことと決まらない理由" >&2; exit 1; }
+grep -qF -- '観察できる振る舞いの1文' "$prompt" || { echo "FAIL: missing rule: 観察できる振る舞いの1文" >&2; exit 1; }
+grep -qF -- '別のデータで2回再現' "$prompt" || { echo "FAIL: missing rule: 別のデータで2回再現" >&2; exit 1; }
+grep -qF -- 'ペルソナ' "$prompt" || { echo "FAIL: missing rule: ペルソナ" >&2; exit 1; }
+grep -qF -- '昇格候補' "$prompt" || { echo "FAIL: missing rule: 昇格候補" >&2; exit 1; }
+grep -qF -- '本質的な問い' "$cr" || { echo "FAIL: missing rule: 本質的な問い" >&2; exit 1; }
+grep -qF -- '気づけて復旧できるか' "$cr" || { echo "FAIL: missing rule: 気づけて復旧できるか" >&2; exit 1; }
+grep -qF -- '報告する前の自己点検' "$cr" || { echo "FAIL: missing rule: 報告する前の自己点検" >&2; exit 1; }
+grep -qF -- '関数名・具体的な根拠' "$cr" || { echo "FAIL: missing rule: 関数名・具体的な根拠" >&2; exit 1; }
+grep -qF -- 'skill-drift' "$cr" || { echo "FAIL: missing rule: skill-drift" >&2; exit 1; }
 echo 'qa-review: PASS'
