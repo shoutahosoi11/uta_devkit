@@ -74,9 +74,9 @@ digraph tdd_cycle {
 
 ## Readable Naming and Reuse (Applies Throughout TDD)
 
-Before the RED test, inspect the relevant existing functions, data flow, domain terms, naming conventions, and tests.
+Before the RED test, inspect the relevant existing functions, data flow, domain terms, naming conventions, and tests. Before proposing the design, research the relevant technical questions using official documentation for the language, framework, service, or protocol and relevant engineering articles or architecture materials from companies that operate similar systems. See `skills/using-superpowers/SKILL.md` for source selection and evidence rules.
 
-- **Name for meaning:** Prefer simple, familiar English words and names already used for the same concept in this repository. Use clear verbs for functions, nouns for values, and behavior-oriented test names. Longer descriptive names are better than short, ambiguous abbreviations. Match the language's established conventions.
+- **Name for meaning across every code file:** Use simple, familiar English words and natural grammar for functions, test functions, variables, parameters, types, and constants. Use clear verbs for functions, nouns for values, and names that state the behavior being tested. Prefer `getUserById` over `fetchUsr`, `userName` over `un`, and `shouldRejectExpiredToken` over `tokenTest`. Longer clear names are better than short, ambiguous abbreviations. Match the language's casing and test-framework conventions.
 - **Consistent vocabulary:** Reuse the existing domain term for the same concept; do not introduce a competing synonym without a reason. Never rename unrelated existing APIs merely to satisfy a style preference.
 - **Reuse proven behavior:** Prefer calling an existing function, utility, validator, state transition, or component when it genuinely implements the needed behavior. This preserves existing business rules and minimizes regressions. Don't duplicate equivalent logic by copy-paste.
 - **Do not force reuse:** If the existing behavior has different semantics, would introduce coupling, or requires a large unrelated refactor, explain the difference and take the smallest consistent alternative.
