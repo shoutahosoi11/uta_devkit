@@ -19,4 +19,5 @@ grep -q '外部呼び出しには冪等キーと上限' "$root/skills/human-led-
 grep -q '監査ログを設計に含める' "$root/skills/human-led-design/SKILL.md"
 grep -q '専用のクライアント' "$root/skills/human-led-design/SKILL.md"
 grep -q '数値が無い場合は要仕様確認' "$root/skills/human-led-design/SKILL.md"
+grep -qF -- 'Mermaid の概念図' "$root/skills/human-led-design/SKILL.md" || { echo "FAIL: missing rule: Mermaid の概念図" >&2; exit 1; }
 echo PASS

@@ -63,7 +63,7 @@ After the human understands the relay, **the agent must ask targeted questions t
 
 Review the following **internally** and prompt only the material unresolved items:
 - **Scope and style:** what is sufficient now vs future work; existing project conventions, pure function vs stateful component, and whether a new abstraction is justified.
-- **Domain and data model:** what the values represent, whether different meanings should have distinct types (e.g., identifier versus calculated points), valid ranges, representation and mutability.
+- **Domain and data model:** what the values represent, whether different meanings should have distinct types (e.g., identifier versus calculated points), valid ranges, representation and mutability. 新しい概念（エンティティ・関係・状態・用語）を導入する、または既存の意味を変える場合は、実装の前に Mermaid の概念図（classDiagram・sequenceDiagram・stateDiagram）を作り、設計に含める。SQL型や実クラス名などの物理的な詳細は書かない。
 - **Function/interface and responsibility:** which existing functions to call/import, which new functions own each step, their key inputs/outputs, and API/data boundaries.
 - **Invalid/unspecified behavior:** missing, malformed, duplicated, or out-of-range input; errors or user-visible responses; type-level prevention versus runtime validation and trust boundaries. 外部へ送るリクエスト（Webhook・外部 API）には、利用者の認証情報と内部ヘッダーを含めない。送信には専用のクライアントを使う。
 - **State and consistency when applicable:** where truth lives, who can change it, concurrency/retries, history recomputation vs incremental mutation, security and existing-feature impact. 非同期で遅れて届く通知や処理は、古くなった時に送るかどうかの期限か、新しい状態による打ち消しを決める。複数の副作用（注文・決済・計画の作成など）は、途中で失敗した時にどこまで残るかを決める（同一トランザクション、補償処理、outbox のいずれか）。認証・権限・鍵の作成、使用、失効は、主体と対象を記録する監査ログを設計に含める。秘密の値は記録しない。

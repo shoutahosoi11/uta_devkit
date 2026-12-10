@@ -60,4 +60,9 @@ done
 grep -Fq 'test-design-guide.md' "$root/AGENTS.md"
 grep -q 'E2E は利用者の主要な経路の 1〜数件に限り' "$root/skills/test-driven-development/test-design-guide.md"
 grep -q 'Test isolation' "$root/skills/test-driven-development/SKILL.md"
+grep -qF -- 'モックの呼び出し確認だけ' "$root/skills/test-driven-development/test-design-guide.md" || { echo "FAIL: missing rule: モックの呼び出し確認だけ" >&2; exit 1; }
+grep -qF -- 'SQLを文字列にして部分一致' "$root/skills/test-driven-development/test-design-guide.md" || { echo "FAIL: missing rule: SQLを文字列にして部分一致" >&2; exit 1; }
+grep -qF -- 'handlerを関数として直接呼び' "$root/skills/test-driven-development/test-design-guide.md" || { echo "FAIL: missing rule: handlerを関数として直接呼び" >&2; exit 1; }
+grep -qF -- '期待値が一つに決まる' "$root/skills/test-driven-development/test-design-guide.md" || { echo "FAIL: missing rule: 期待値が一つに決まる" >&2; exit 1; }
+grep -qF -- '各テストが自分のデータを作る' "$root/skills/test-driven-development/test-design-guide.md" || { echo "FAIL: missing rule: 各テストが自分のデータを作る" >&2; exit 1; }
 echo PASS
