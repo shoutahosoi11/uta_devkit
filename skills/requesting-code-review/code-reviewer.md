@@ -76,7 +76,13 @@ Subagent (general-purpose):
 
     **Architecture:**
     - Sound design decisions?
-    - Reasonable scalability and performance?
+    - 注入済みの依存（時計・設定・リポジトリ）を迂回して直接呼んでいないか？
+    - 業務エラーは既存のエラー型（ValidationError・NotFoundError など）で分類しているか？
+    - For data that grows with use (orders, users, rows, files): does any
+      code call the database or an external API once per item (N+1), loop
+      over the items inside another loop over them (time grows with the
+      square of the count), or load all items into memory? Check this even
+      when the spec states no size.
     - Security concerns?
     - Integrates cleanly with surrounding code?
 
@@ -95,6 +101,11 @@ Subagent (general-purpose):
     ## Calibration
 
     Categorize issues by actual severity. Not everything is Critical.
+
+    When a value someone outside the team can set (a user, a customer, an
+    uploaded file, a third-party API) reaches another format without
+    escaping (SQL, HTML, shell, CSV or spreadsheet cells, logs) and could
+    be abused there, rate it Important or Critical, not Minor.
     Acknowledge what was done well before listing issues — accurate praise
     helps the implementer trust the rest of the feedback.
 
@@ -106,7 +117,7 @@ Subagent (general-purpose):
     ## Output Format
 
     ### Strengths
-    [What's well done? Be specific.]
+    [What's well done? Be specific. 強みとして書く前に、該当箇所の既存コードを開いて確かめる。]
 
     ### Issues
 

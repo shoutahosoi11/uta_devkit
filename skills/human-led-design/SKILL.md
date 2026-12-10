@@ -65,9 +65,10 @@ Review the following **internally** and prompt only the material unresolved item
 - **Scope and style:** what is sufficient now vs future work; existing project conventions, pure function vs stateful component, and whether a new abstraction is justified.
 - **Domain and data model:** what the values represent, whether different meanings should have distinct types (e.g., identifier versus calculated points), valid ranges, representation and mutability.
 - **Function/interface and responsibility:** which existing functions to call/import, which new functions own each step, their key inputs/outputs, and API/data boundaries.
-- **Invalid/unspecified behavior:** missing, malformed, duplicated, or out-of-range input; errors or user-visible responses; type-level prevention versus runtime validation and trust boundaries.
-- **State and consistency when applicable:** where truth lives, who can change it, concurrency/retries, history recomputation vs incremental mutation, security and existing-feature impact.
-- **Testable behavior:** observable examples, boundary/error cases, regression promises, and unresolved requirements that must become explicit decisions and tests.
+- **Invalid/unspecified behavior:** missing, malformed, duplicated, or out-of-range input; errors or user-visible responses; type-level prevention versus runtime validation and trust boundaries. 外部へ送るリクエスト（Webhook・外部 API）には、利用者の認証情報と内部ヘッダーを含めない。送信には専用のクライアントを使う。
+- **State and consistency when applicable:** where truth lives, who can change it, concurrency/retries, history recomputation vs incremental mutation, security and existing-feature impact. 非同期で遅れて届く通知や処理は、古くなった時に送るかどうかの期限か、新しい状態による打ち消しを決める。複数の副作用（注文・決済・計画の作成など）は、途中で失敗した時にどこまで残るかを決める（同一トランザクション、補償処理、outbox のいずれか）。認証・権限・鍵の作成、使用、失効は、主体と対象を記録する監査ログを設計に含める。秘密の値は記録しない。
+- **Testable behavior:** observable examples, boundary/error cases, regression promises, and unresolved requirements that must become explicit decisions and tests. キュー容量、バッチ件数、キャッシュ期間は、ピークの件数、最大の顧客の件数、外部 API の上限の数値が決まってから決める。数値が無い場合は要仕様確認にする。
+- **Money, external calls and volume:** 金額は整数の最小単位で持ち、通貨を一緒に残す。外部呼び出しには冪等キーと上限を付ける。件数が増える集計は全件を読まず、SQL で集計する。
 
 For each material decision: explain the concrete case in plain language, offer the smallest feasible alternatives and differentiating trade-offs, ask **one** concise question, and await the human's choice. The human should be able to say "we chose X because Y, instead of Z because W" in ordinary terms. An AI recommendation is not approval. Prefer solving only the current published/confirmed scope; never silently implement speculative future behavior.
 
